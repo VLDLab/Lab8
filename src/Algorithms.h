@@ -1,6 +1,9 @@
 #pragma once
 
 #include <cstddef>
+#include <iostream>
+#include <type_traits>
+#include "Catalog.h"
 
 template <typename Container, typename Predicate>
 auto findIf(Container& container, Predicate predicate)
@@ -30,4 +33,42 @@ std::size_t countIf(const Container& container, Predicate predicate)
     }
 
     return count;
+}
+
+template <typename Container>
+void printAll(const Container& container,
+    std::ostream& out = std::cout)
+{
+    for (const auto& item : container)
+    {
+        out << item << '\n';
+    }
+}
+
+template <typename Container, typename Function>
+auto transformTo(const Container& container, Function func)
+{
+    using ResultType = std::decay_t<
+        decltype(func(*container.begin()))>;
+
+    Catalog<ResultType> result;
+
+    for (const auto& item : container)
+    {
+        result.add(func(item));
+    }
+
+    return result;
+}
+
+template <typename Container, typename Result, typename Function>
+Result reduce(const Container& container,
+    Result initial, Function func)
+{
+    for (const auto& item : container)
+    {
+        initial = func(initial, item);
+    }
+
+    return initial;
 }

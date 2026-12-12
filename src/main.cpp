@@ -2,6 +2,7 @@
 #include <string>
 #include <stdexcept>
 #include <utility>
+#include <algorithm>
 
 #include "SportItem.h"
 #include "WriteOffAct.h"
@@ -61,17 +62,11 @@ int main()
 
     std::cout << "\n=== Спортивний інвентар ===\n";
 
-    for (const auto& item : items)
-    {
-        std::cout << item << '\n';
-    }
+    printAll(items);
 
     std::cout << "\n=== Акти списання ===\n";
 
-    for (const auto& act : acts)
-    {
-        std::cout << act << '\n';
-    }
+    printAll(acts);
 
     auto found = findIf(items, [](const SportItem& item)
         {
@@ -135,6 +130,81 @@ int main()
 
     std::cout << "Початковий контейнер порожній: "
         << (copy.empty() ? "Так" : "Ні") << '\n';
+
+    std::cout << "\n=== Сортування елементів ===\n";
+
+    Catalog<int> values;
+
+    values.add(5);
+    values.add(1);
+    values.add(4);
+
+    std::sort(values.begin(), values.end());
+
+    for (int value : values)
+    {
+        std::cout << value << " ";
+    }
+
+    std::cout << '\n';
+
+    std::cout << "\n=== Шаблонні функції для чисел ===\n";
+
+    printAll(values);
+
+    auto even = [](int value)
+        {
+            return value % 2 == 0;
+        };
+
+    auto firstEven = findIf(values, even);
+
+    if (firstEven != values.end())
+    {
+        std::cout << "Перше парне число: "
+            << *firstEven << '\n';
+    }
+
+    std::cout << "Кількість парних чисел: "
+        << countIf(values, even) << '\n';
+
+    std::cout << "Перевірка через count_if: "
+        << std::count_if(values.begin(), values.end(), even)
+        << '\n';
+
+    auto squares = transformTo(values, [](int value)
+        {
+            return value * value;
+        });
+
+    std::cout << "\nКвадрати чисел:\n";
+
+    printAll(squares);
+
+    auto sum = reduce(values, 0, [](int total, int value)
+        {
+            return total + value;
+        });
+
+    std::cout << "Сума чисел: " << sum << '\n';
+
+    std::cout << "\n=== Назви спортивного інвентарю ===\n";
+
+    auto itemNames = transformTo(items, [](const SportItem& item)
+        {
+            return item.getName();
+        });
+
+    printAll(itemNames);
+
+    auto totalQuantity = reduce(items, 0,
+        [](int total, const SportItem& item)
+        {
+            return total + item.getQuantity();
+        });
+
+    std::cout << "\nЗагальна кількість інвентарю: "
+        << totalQuantity << '\n';
 
     return 0;
 }
