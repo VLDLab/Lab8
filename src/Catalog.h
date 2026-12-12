@@ -4,10 +4,17 @@
 #include <memory>
 #include <stdexcept>
 #include <utility>
+#include <type_traits>
 
 template <typename T>
 class Catalog
 {
+    static_assert(
+        std::is_copy_constructible_v<T> ||
+        std::is_move_constructible_v<T>,
+        "Catalog<T>: T має бути копійовним або переміщуваним"
+        );
+
 private:
     T* data_ = nullptr;
     std::size_t size_ = 0;

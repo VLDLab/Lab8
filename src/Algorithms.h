@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <cstddef>
 #include <iostream>
@@ -39,9 +39,41 @@ template <typename Container>
 void printAll(const Container& container,
     std::ostream& out = std::cout)
 {
-    for (const auto& item : container)
+    if constexpr (
+        std::is_arithmetic_v<typename Container::value_type>)
     {
-        out << item << '\n';
+        bool first = true;
+
+        for (const auto& item : container)
+        {
+            if (!first)
+            {
+                out << ", ";
+            }
+
+            out << item;
+            first = false;
+        }
+
+        out << '\n';
+    }
+    else
+    {
+        for (const auto& item : container)
+        {
+            out << item << '\n';
+        }
+    }
+}
+
+template <>
+inline void printAll<Catalog<bool>>(
+    const Catalog<bool>& container,
+    std::ostream& out)
+{
+    for (bool value : container)
+    {
+        out << (value ? "так" : "ні") << '\n';
     }
 }
 

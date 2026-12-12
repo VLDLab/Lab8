@@ -13,12 +13,15 @@
 #include <windows.h>
 #endif
 
+
+
 int main()
 {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 #endif
+
 
     Catalog<int> numbers;
     Catalog<std::string> names;
@@ -162,7 +165,7 @@ int main()
     if (firstEven != values.end())
     {
         std::cout << "Перше парне число: "
-            << *firstEven << '\n';
+            << *firstEven << '\n';  
     }
 
     std::cout << "Кількість парних чисел: "
@@ -205,6 +208,18 @@ int main()
 
     std::cout << "\nЗагальна кількість інвентарю: "
         << totalQuantity << '\n';
+
+    std::cout << "\n=== Перевірка спеціалізації bool ===\n";
+
+    std::cout << "Чи є предмет зношеним:\n";
+
+    auto wornFlags = transformTo(items,
+        [](const SportItem& item)
+        {
+            return item.getCondition() == "Зношений";
+        });
+
+    printAll(wornFlags);
 
     return 0;
 }
