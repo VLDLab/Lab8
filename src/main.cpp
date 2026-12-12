@@ -8,6 +8,7 @@
 #include "WriteOffAct.h"
 #include "Algorithms.h"
 #include "Catalog.h"
+#include "Inventory.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -61,7 +62,18 @@ int main()
     items.add({ 103, "Баскетбольний м'яч", "Добрий", 7 });
     items.add({ 104, "Скакалка", "Зношений", 2 });
 
-    acts.add({ 102, 1, "Пошкодження ручки" });
+    try
+    {
+        writeOff(items, acts,
+            { 102, 1, "Пошкодження ручки" });
+
+        std::cout << "\nСписання виконано успішно!\n";
+    }
+    catch (const std::invalid_argument& error)
+    {
+        std::cout << "Помилка: "
+            << error.what() << '\n';
+    }
 
     std::cout << "\n=== Спортивний інвентар ===\n";
 
