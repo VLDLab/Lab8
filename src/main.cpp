@@ -1,6 +1,7 @@
 ﻿#include <iostream>
 #include <string>
 #include <stdexcept>
+#include <utility>
 
 #include "SportItem.h"
 #include "WriteOffAct.h"
@@ -97,6 +98,43 @@ int main()
 
     std::cout << "Кількість позицій зі зношеним інвентарем: "
         << wornCount << '\n';
+
+    std::cout << "\n=== Зростання місткості ===\n";
+
+    Catalog<int> growth;
+
+    for (int i = 1; i <= 9; ++i)
+    {
+        growth.add(i);
+        std::cout << growth.capacity() << " ";
+    }
+
+    std::cout << '\n';
+
+    std::cout << "\n=== Копіювання контейнера ===\n";
+
+    Catalog<int> copy = growth;
+
+    copy.at(0) = 100;
+
+    std::cout << "Перший елемент оригіналу: "
+        << growth.at(0) << '\n';
+
+    std::cout << "Перший елемент копії: "
+        << copy.at(0) << '\n';
+
+    std::cout << "\n=== Переміщення контейнера ===\n";
+
+    Catalog<int> moved = std::move(copy);
+
+    std::cout << "Розмір нового контейнера: "
+        << moved.size() << '\n';
+
+    std::cout << "Розмір початкового контейнера: "
+        << copy.size() << '\n';
+
+    std::cout << "Початковий контейнер порожній: "
+        << (copy.empty() ? "Так" : "Ні") << '\n';
 
     return 0;
 }
