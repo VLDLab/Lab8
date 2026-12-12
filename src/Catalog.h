@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include <cstddef>
 #include <memory>
@@ -9,11 +9,11 @@
 template <typename T>
 class Catalog
 {
-    static_assert(
-        std::is_copy_constructible_v<T> ||
-        std::is_move_constructible_v<T>,
-        "Catalog<T>: T має бути копійовним або переміщуваним"
-        );
+static_assert(
+    std::is_copy_constructible_v<T> ||
+    std::is_move_constructible_v<T>,
+    "Catalog<T>: T РјР°С” Р±СѓС‚Рё РєРѕРїС–Р№РѕРІРЅРёРј Р°Р±Рѕ РїРµСЂРµРјС–С‰СѓРІР°РЅРёРј"
+    );
 
 private:
     T* data_ = nullptr;
@@ -122,7 +122,7 @@ public:
         if (index >= size_)
         {
             throw std::out_of_range(
-                "Індекс за межами контейнера");
+                "Р†РЅРґРµРєСЃ Р·Р° РјРµР¶Р°РјРё РєРѕРЅС‚РµР№РЅРµСЂР°");
         }
 
         return data_[index];
@@ -133,7 +133,7 @@ public:
         if (index >= size_)
         {
             throw std::out_of_range(
-                "Індекс за межами контейнера");
+                "Р†РЅРґРµРєСЃ Р·Р° РјРµР¶Р°РјРё РєРѕРЅС‚РµР№РЅРµСЂР°");
         }
 
         return data_[index];
