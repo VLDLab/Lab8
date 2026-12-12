@@ -12,6 +12,8 @@ endif()
 
 add_executable(Lab8
     src/main.cpp
+    src/SportItem.h
+    src/SportItem.cpp
 )
 
 target_include_directories(Lab8 PRIVATE src)

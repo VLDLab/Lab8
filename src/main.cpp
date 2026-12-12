@@ -1,8 +1,13 @@
 #include <iostream>
+#include "SportItem.h"
 
 int main()
 {
-    std::cout << "Sports Inventory Management System\n";
+    SportItem ball(101, "Football", "Good", 10);
+    SportItem racket(102, "Tennis racket", "Worn", 3);
+
+    std::cout << ball << '\n';
+    std::cout << racket << '\n';
 
     return 0;
 }
