@@ -1,9 +1,11 @@
 ﻿#include <iostream>
-#include <vector>
+#include <string>
+#include <stdexcept>
 
 #include "SportItem.h"
 #include "WriteOffAct.h"
 #include "Algorithms.h"
+#include "Catalog.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -16,18 +18,47 @@ int main()
     SetConsoleCP(CP_UTF8);
 #endif
 
-    std::vector<SportItem> items;
+    Catalog<int> numbers;
+    Catalog<std::string> names;
+    Catalog<SportItem> items;
+    Catalog<WriteOffAct> acts;
 
-    items.emplace_back(101, "Футбольний м'яч", "Добрий", 10);
-    items.emplace_back(102, "Тенісна ракетка", "Зношений", 3);
-    items.emplace_back(103, "Баскетбольний м'яч", "Добрий", 7);
-    items.emplace_back(104, "Скакалка", "Зношений", 2);
+    numbers.add(10);
+    numbers.add(20);
 
-    std::vector<WriteOffAct> acts;
+    names.add("Футбольний м'яч");
+    names.add("Тенісна ракетка");
 
-    acts.emplace_back(102, 1, "Пошкодження ручки");
+    items.add({ 101, "Футбольний м'яч", "Добрий", 10 });
+    items.add({ 102, "Тенісна ракетка", "Зношений", 3 });
 
-    std::cout << "=== Спортивний інвентар ===\n";
+    std::cout << "=== Перевірка шаблонного контейнера ===\n";
+
+    std::cout << "Кількість чисел: "
+        << numbers.size() << '\n';
+
+    std::cout << "Кількість рядків: "
+        << names.size() << '\n';
+
+    std::cout << "Кількість предметів: "
+        << items.size() << '\n';
+
+    try
+    {
+        Catalog<int> test;
+        test.at(5);
+    }
+    catch (const std::out_of_range&)
+    {
+        std::cout << "Помилка: індекс за межами контейнера\n";
+    }
+
+    items.add({ 103, "Баскетбольний м'яч", "Добрий", 7 });
+    items.add({ 104, "Скакалка", "Зношений", 2 });
+
+    acts.add({ 102, 1, "Пошкодження ручки" });
+
+    std::cout << "\n=== Спортивний інвентар ===\n";
 
     for (const auto& item : items)
     {
@@ -63,6 +94,7 @@ int main()
         });
 
     std::cout << "\n=== Статистика ===\n";
+
     std::cout << "Кількість позицій зі зношеним інвентарем: "
         << wornCount << '\n';
 

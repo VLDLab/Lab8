@@ -17,6 +17,7 @@ add_executable(Lab8
     src/WriteOffAct.h
     src/WriteOffAct.cpp
     src/Algorithms.h
+    src/Catalog.h
 )
 
 target_include_directories(Lab8 PRIVATE src)
