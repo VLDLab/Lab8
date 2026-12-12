@@ -1,3 +1,19 @@
 # ninja log v7
-20	352	8187861078252798	CMakeFiles/Lab8.dir/src/main.cpp.obj	aaa6fcf8daf2757b
-355	538	8187861081607244	Lab8.exe	a5e050455f74f1f6
+25	551	8187863288297746	CMakeFiles/Lab8.dir/src/main.cpp.obj	aaa6fcf8daf2757b
+584	748	8187863293880027	Lab8.exe	bb2601f7d34ca023
+17	209	8187874430256787	build.ninja	2c0befa120791de5
+17	209	8187874430206822	C:/Users/User/Lab8/build/cmake_install.cmake	2c0befa120791de5
+31	584	8187863288352814	CMakeFiles/Lab8.dir/src/SportItem.cpp.obj	e2db376ec6013b9f
+16	195	8187874430256787	build.ninja	2c0befa120791de5
+16	195	8187874430256787	C:/Users/User/Lab8/build/cmake_install.cmake	2c0befa120791de5
+17	503	8187874430873832	CMakeFiles/Lab8.dir/src/main.cpp.obj	aaa6fcf8daf2757b
+23	507	8187874430923870	CMakeFiles/Lab8.dir/src/WriteOffAct.cpp.obj	1fdb39b3067170c8
+508	678	8187874435790725	Lab8.exe	d328a11d5e31b966
+31	422	8187876163255128	CMakeFiles/Lab8.dir/src/WriteOffAct.cpp.obj	1fdb39b3067170c8
+25	429	8187876163195121	CMakeFiles/Lab8.dir/src/SportItem.cpp.obj	e2db376ec6013b9f
+19	2861	8187876163135150	CMakeFiles/Lab8.dir/src/main.cpp.obj	aaa6fcf8daf2757b
+2863	3013	8187876191575660	Lab8.exe	d328a11d5e31b966
+31	417	8187877162799161	CMakeFiles/Lab8.dir/src/WriteOffAct.cpp.obj	1fdb39b3067170c8
+25	434	8187877162743946	CMakeFiles/Lab8.dir/src/SportItem.cpp.obj	e2db376ec6013b9f
+18	1082	8187877162668795	CMakeFiles/Lab8.dir/src/main.cpp.obj	aaa6fcf8daf2757b
+1082	1236	8187877173320881	Lab8.exe	d328a11d5e31b966

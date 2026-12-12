@@ -1,4 +1,4 @@
-#include "SportItem.h"
+﻿#include "SportItem.h"
 
 #include <stdexcept>
 
@@ -21,7 +21,7 @@ SportItem::SportItem(int inventoryNumber,
 {
     if (quantity < 0)
     {
-        throw std::invalid_argument("Quantity cannot be negative");
+        throw std::invalid_argument("Кількість не може бути від'ємною");
     }
 }
 
@@ -54,7 +54,7 @@ void SportItem::setQuantity(int quantity)
 {
     if (quantity < 0)
     {
-        throw std::invalid_argument("Quantity cannot be negative");
+        throw std::invalid_argument("Кількість не може бути від'ємною");
     }
 
     this->quantity = quantity;
@@ -62,10 +62,10 @@ void SportItem::setQuantity(int quantity)
 
 std::ostream& operator<<(std::ostream& out, const SportItem& item)
 {
-    out << "Inventory number: " << item.inventoryNumber
-        << " | Name: " << item.name
-        << " | Condition: " << item.condition
-        << " | Quantity: " << item.quantity;
+    out << "Інвентарний номер: " << item.inventoryNumber
+        << " | Назва: " << item.name
+        << " | Стан: " << item.condition
+        << " | Кількість: " << item.quantity;
 
     return out;
 }

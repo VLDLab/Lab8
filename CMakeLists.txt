@@ -14,6 +14,8 @@ add_executable(Lab8
     src/main.cpp
     src/SportItem.h
     src/SportItem.cpp
+    src/WriteOffAct.h
+    src/WriteOffAct.cpp
 )
 
 target_include_directories(Lab8 PRIVATE src)
